@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial: Implementando AHP no QGIS</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    :root {
+      --instruction-blue: #1E90FF;
+      --success-green: #32CD32;
+      --alert-orange: #FF8C00;
+      --bg-dark-blue: #0A1428;
+      --card-bg: rgba(20, 35, 60, 0.75);
+      --text-light: #E0E0E0;
+      --text-white: #FFFFFF;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      box-sizing: border-box;
+      background-image: linear-gradient(rgba(10, 20, 40, 0.85), rgba(10, 20, 40, 0.95)), url('images/qgis_multicriteria_ahp_analysis_interface.jpg');
+      background-size: cover;
+      background-position: center;
+      color: var(--text-white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 40px 50px;
+      overflow: hidden;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    header {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 44px;
+      margin: 0;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    header h2 {
+      font-size: 24px;
+      color: var(--instruction-blue);
+      font-weight: 400;
+      margin-top: 5px;
+    }
+
+    .main-content {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 25px;
+      width: 100%;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--instruction-blue);
+      border-radius: 16px;
+      padding: 20px;
+      flex: 1;
+      max-width: 360px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .step-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px 0 rgba(30, 144, 255, 0.3);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .step-number {
+      background-color: var(--instruction-blue);
+      color: var(--text-white);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    
+    .card-header h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text-white);
+    }
+    
+    .card-header span {
+      font-size: 24px;
+    }
+
+    .step-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-light);
+    }
+
+    .step-card li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .step-card li::before {
+      content: '✓';
+      color: var(--success-green);
+      margin-right: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    
+    #step-3 li:nth-child(2) {
+      background-color: rgba(30, 144, 255, 0.2);
+      border-left: 3px solid var(--instruction-blue);
+      padding: 5px 8px;
+      margin-left: -11px;
+      border-radius: 4px;
+    }
+
+    .bottom-info {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      width: 100%;
+      margin-top: 25px;
+    }
+
+    .info-box {
+      background: rgba(20, 35, 60, 0.6);
+      border-radius: 10px;
+      padding: 20px;
+      backdrop-filter: blur(5px);
+      flex: 1;
+      max-width: 560px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    
+    .info-box h4 {
+      margin: 0 0 15px 0;
+      font-size: 17px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .alert-box {
+      border-left: 4px solid var(--alert-orange);
+    }
+
+    .alert-box h4 {
+      color: var(--alert-orange);
+    }
+
+    .alert-box ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      color: var(--text-light);
+    }
+    
+    .alert-box li {
+       display: flex;
+    }
+
+    .alert-box li::before {
+      content: '•';
+      color: var(--alert-orange);
+      margin-right: 10px;
+      font-weight: bold;
+    }
+
+    .workflow-box {
+      border-left: 4px solid var(--instruction-blue);
+    }
+    
+    .workflow-box h4 {
+      color: var(--instruction-blue);
+    }
+
+    .workflow-box ol {
+      padding-left: 20px;
+      margin: 0;
+      color: var(--text-light);
+    }
+    
+    .workflow-box li {
+      padding-left: 5px;
+      margin-bottom: 2px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="slide">
+    <header>
+      <h1>Tutorial: Implementando AHP no QGIS</h1>
+      <h2>Workflow com Easy AHP Plugin</h2>
+    </header>
+
+    <div class="main-content">
+      <div class="step-card">
+        <div class="card-header">
+          <div class="step-number">1</div>
+          <h3><span>🛠️</span> ETAPA 1: PREPARAÇÃO DE DADOS</h3>
+        </div>
+        <ul>
+          <li>Criar camadas raster classificadas (3-15 parâmetros)</li>
+          <li>Garantir mesmo sistema de coordenadas</li>
+          <li>Reclassificar em escala consistente (ex: 1-6)</li>
+          <li>Aplicar multi-buffer para mapas de distância</li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <div class="card-header">
+          <div class="step-number">2</div>
+          <h3><span>🧠</span> ETAPA 2: ANÁLISE AHP</h3>
+        </div>
+        <ul>
+          <li>Instalar e iniciar Easy AHP Plugin</li>
+          <li>Selecionar parâmetros de análise</li>
+          <li>Preencher matriz de comparação pareada (escala 1-9)</li>
+          <li>Calcular indicadores AHP</li>
+          <li>Verificar CR < 0,1</li>
+        </ul>
+      </div>
+
+      <div class="step-card" id="step-3">
+        <div class="card-header">
+          <div class="step-number">3</div>
+          <h3><span>🗺️</span> ETAPA 3: GERAÇÃO DE MAPA</h3>
+        </div>
+        <ul>
+          <li>Definir localização de saída</li>
+          <li>Executar análise WLC automatizada</li>
+          <li>Verificar resultado final no QGIS</li>
+          <li>Aplicar simbologia adequada</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bottom-info">
+      <div class="info-box alert-box">
+        <h4><span>⚠️</span> DICAS IMPORTANTES:</h4>
+        <ul>
+          <li>Sempre verificar consistência antes de prosseguir</li>
+          <li>Documentar julgamentos de especialistas</li>
+          <li>Testar sensibilidade dos resultados</li>
+          <li>Validar com dados reais quando possível</li>
+        </ul>
+      </div>
+      <div class="info-box workflow-box">
+        <h4><span>📊</span> WORKFLOW ALTERNATIVO - QGIS NATIVO:</h4>
+        <ol>
+          <li>Converter vetores para raster</li>
+          <li>Reclassificar camadas individuais</li>
+          <li>Aplicar pesos via Raster Calculator</li>
+          <li>Executar sobreposição ponderada</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casos Práticos de Aplicação AHP + QGIS</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      background-color: #eef2f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background-color: #f8f9fa;
+      display: flex;
+      flex-direction: column;
+      padding: 30px 40px;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .title {
+      font-size: 40px;
+      font-weight: 700;
+      color: #004d74;
+      text-align: center;
+      margin: 0 0 25px 0;
+      flex-shrink: 0;
+    }
+
+    .content-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      flex-grow: 1;
+      min-height: 0;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e0e6ed;
+      border-radius: 12px;
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 15px rgba(0, 77, 116, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 77, 116, 0.12);
+    }
+    
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .card-header .icon {
+      font-size: 28px;
+    }
+
+    .card-header .category-title {
+      font-size: 18px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    
+    #env .category-title { color: #228B22; }
+    #urban .category-title { color: #006994; }
+    #rural .category-title { color: #CD853F; }
+
+    .card h3 {
+      font-size: 17px;
+      color: #333;
+      margin: 10px 0 8px 0;
+      font-weight: 600;
+    }
+
+    .card ul {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+      padding-left: 18px;
+      position: relative;
+    }
+    
+    .card li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    #env li::before { color: #228B22; }
+    #urban li::before { color: #006994; }
+    #rural li::before { color: #CD853F; }
+
+    .card b {
+      color: #111;
+      font-weight: 600;
+    }
+
+    .image-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      margin-top: 25px;
+      height: 215px; /* Fixed height to ensure it fits */
+      flex-shrink: 0;
+    }
+
+    .image-wrapper {
+      flex: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e0e6ed;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <h1 class="title">Casos Práticos de Aplicação AHP + QGIS</h1>
+    
+    <div class="content-grid">
+      <div class="card" id="env">
+        <div class="card-header">
+          <span class="icon">🌲</span>
+          <span class="category-title">Gestão Ambiental</span>
+        </div>
+        <h3>Vulnerabilidade Florestal - Turquia</h3>
+        <ul>
+          <li>Área: 100.400 hectares (Bucak)</li>
+          <li>Critérios: Áreas florestais (<b>66%</b>), agrícolas (<b>20%</b>), instalações (<b>8%</b>), assentamentos (<b>6%</b>)</li>
+          <li>CR = <b>0,039</b> (excelente consistência)</li>
+          <li>Resultado: Mapas de vulnerabilidade precisos</li>
+        </ul>
+        <h3>Risco de Incêndio - Quênia</h3>
+        <ul>
+          <li>Local: Montanhas Aberdare</li>
+          <li>Fatores: Cobertura solo (<b>39%</b>), NDVI (<b>23%</b>), precipitação (<b>12%</b>)</li>
+          <li>Validação: <b>60%</b> dos focos em zonas de alto risco</li>
+        </ul>
+      </div>
+
+      <div class="card" id="urban">
+        <div class="card-header">
+          <span class="icon">🏢</span>
+          <span class="category-title">Planejamento Urbano</span>
+        </div>
+        <h3>Localização Hospitalar - Irã</h3>
+        <ul>
+          <li>Cidade: Kohdasht</li>
+          <li>Critérios: Acesso, distância, vizinhança, densidade populacional</li>
+          <li>Resultado: <b>3 localizações ótimas</b> identificadas</li>
+        </ul>
+        <h3>Aterros Sanitários - Nebraska</h3>
+        <ul>
+          <li>Método: 4 etapas (excludentes + avaliativos)</li>
+          <li>Especialistas: <b>32 participantes</b></li>
+          <li>Fatores: Sociais (<b>4</b>), ambientais (<b>5</b>), físicos (<b>3</b>)</li>
+        </ul>
+      </div>
+
+      <div class="card" id="rural">
+        <div class="card-header">
+          <span class="icon">🌿</span>
+          <span class="category-title">Desenvolvimento Rural</span>
+        </div>
+        <h3>Avaliação de Ruralidade - Índia</h3>
+        <ul>
+          <li>Local: Distrito de Belsar</li>
+          <li>Método: F-AHP (Fuzzy AHP)</li>
+          <li>Domínios: <b>5</b> principais, <b>14</b> fatores críticos</li>
+          <li>CR = <b>0,08994</b></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="image-container">
+      <div class="image-wrapper">
+        <img src="images/Turkish_Central_Anatolia_Land_Suitability_GIS_Map.jpg" alt="Mapa de Adequação de Terras na Anatólia Central, Turquia">
+      </div>
+      <div class="image-wrapper">
+        <img src="images/wilhelmshaven_multicriteria_spatial_planning_map.jpg" alt="Mapa de Planejamento Espacial Multicritério em Wilhelmshaven">
+      </div>
+    </div>
+  </div>
+</body>
+</html>

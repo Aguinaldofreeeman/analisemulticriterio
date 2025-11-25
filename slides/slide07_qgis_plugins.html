@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Implementação do AHP no QGIS</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #1a1a1a;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .ppt-container {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      background-color: #000;
+    }
+
+    .background-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('images/QGIS_interface_geographic_analysis_map_screenshot.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(2px) brightness(0.7);
+    }
+
+    .overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 95%;
+      height: 90%;
+      background: rgba(17, 24, 39, 0.9);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      padding: 30px 40px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -48%) scale(0.98); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .header {
+      text-align: center;
+      color: #FFFFFF;
+      margin-bottom: 25px;
+    }
+
+    .header h1 {
+      font-size: 48px;
+      color: #589632;
+      margin: 0;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header p {
+      font-size: 22px;
+      color: #E5E7EB;
+      margin: 5px 0 0;
+      font-weight: 400;
+    }
+
+    .grid-container {
+      flex-grow: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 25px;
+      width: 100%;
+    }
+
+    .card {
+      background-color: rgba(30, 41, 59, 0.85);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      border-left: 6px solid;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card-blue { border-color: #2E86AB; }
+    .card-orange { border-color: #F18F01; }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .card-header .icon {
+      width: 36px;
+      height: 36px;
+      margin-right: 15px;
+    }
+    
+    .card-blue .card-header .icon { color: #2E86AB; }
+    .card-orange .card-header .icon { color: #F18F01; }
+    .card-blue .card-header h3 { color: #2E86AB; }
+    .card-orange .card-header h3 { color: #F18F01; }
+    
+    .card-header h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0;
+    }
+    
+    .card-content-wrapper {
+        display: flex;
+        flex-grow: 1;
+    }
+    
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex-grow: 1;
+    }
+    
+    .card li {
+      display: flex;
+      align-items: flex-start;
+      color: #D1D5DB;
+      font-size: 17px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .card li:last-child {
+        margin-bottom: 0;
+    }
+    
+    .card li .check-icon {
+      width: 18px;
+      height: 18px;
+      color: #589632;
+      margin-right: 10px;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .screenshot-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 20px;
+        flex-shrink: 0;
+        width: 45%;
+    }
+
+    .screenshot-container img {
+        width: 100%;
+        max-width: 220px;
+        border-radius: 8px;
+        background-color: #374151;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="ppt-container">
+    <div class="background-image"></div>
+    <div class="overlay">
+      <header class="header">
+        <h1>Implementação do AHP no QGIS</h1>
+        <p>Plugins e Ferramentas Especializadas</p>
+      </header>
+      <main class="grid-container">
+        
+        <!-- Card 1: Easy AHP Plugin -->
+        <div class="card card-blue">
+          <div class="card-header">
+            <svg class="icon" fill="currentColor" viewBox="0 0 24 24"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5A1.5 1.5 0 0 0 11.5 2h-3A1.5 1.5 0 0 0 7 3.5V5H3c-1.1 0-2 .9-2 2v4h1.5c1.93 0 3.5 1.57 3.5 3.5S4.43 18 2.5 18H1v4c0 1.1.9 2 2 2h4v1.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5V21h4c1.1 0 2-.9 2-2v-4h-1.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5H23V13c0-1.1-.9-2-2-2z"/></svg>
+            <h3>Easy AHP Plugin</h3>
+          </div>
+          <div class="card-content-wrapper">
+              <ul>
+                <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Interface amigável para tomadores de decisão</li>
+                <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Implementação completa AHP + WLC</li>
+                <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Verificação automática de consistência</li>
+                <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Suporte para 3-15 parâmetros</li>
+              </ul>
+              <div class="screenshot-container">
+                  <img src="images/qgis_ahp_plugin_multicriteria_analysis_interface.jpg" alt="Interface do Easy AHP Plugin">
+              </div>
+          </div>
+        </div>
+
+        <!-- Card 2: AHP Application Plugin -->
+        <div class="card card-orange">
+          <div class="card-header">
+            <svg class="icon" fill="currentColor" viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+            <h3>AHP Application Plugin</h3>
+          </div>
+          <ul>
+            <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Foco em análise de adequação de locais</li>
+            <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Integração de dados DEM, climáticos e vetoriais</li>
+            <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Ferramenta de reclassificação avançada</li>
+            <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Definição de zonas restritas</li>
+          </ul>
+        </div>
+        
+        <!-- Card 3: PyLUSATQ Plugin -->
+        <div class="card card-blue">
+          <div class="card-header">
+            <svg class="icon" fill="currentColor" viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+            <h3>PyLUSATQ Plugin</h3>
+          </div>
+          <ul>
+            <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Interface para biblioteca PyLUSAT</li>
+            <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Rotinas vetoriais especializadas</li>
+            <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Capacidades MCDA avançadas</li>
+            <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Integração com Processing Framework</li>
+          </ul>
+        </div>
+        
+        <!-- Card 4: Ferramentas Nativas QGIS -->
+        <div class="card card-orange">
+          <div class="card-header">
+            <svg class="icon" fill="currentColor" viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6l-1.5 1.5L3 3 2 4l4.2 4.2-1.6 1.6L9 14l-1.5 1.5L3 11l-1 1 4.2 4.2-1.6 1.6L9 22l1.5-1.5L15 16l1.5-1.5 4.2 4.2 1-1z"/></svg>
+            <h3>Ferramentas Nativas QGIS</h3>
+          </div>
+          <ul>
+            <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Multi Criteria Overlay Analysis</li>
+            <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Raster Calculator</li>
+            <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Analytical Hierarchy Process (SAGA)</li>
+            <li><svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Weighted Overlay Tools</li>
+          </ul>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

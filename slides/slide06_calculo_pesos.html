@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cálculo de Pesos e Verificação de Consistência</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+    
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 1280px;
+      height: 720px;
+      font-family: 'Poppins', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei';
+      background-color: #F0F8FF;
+      color: #333;
+      overflow: hidden; /* Prevent scrollbars */
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background-color: #4B0082;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      flex-shrink: 0;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 25px;
+      padding: 25px;
+      flex-grow: 1;
+      height: calc(720px - 77px); /* Full height minus header */
+      box-sizing: border-box;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 15px 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border-left: 5px solid #008B8B;
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card h2 {
+      font-size: 22px;
+      color: #008B8B;
+      margin: 0 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #eef;
+      font-weight: 600;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 25px;
+      list-style-type: none;
+    }
+
+    .card ul li {
+      font-size: 16px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+      position: relative;
+    }
+    
+    .card ul li::before {
+      content: '•';
+      color: #008B8B;
+      font-weight: bold;
+      display: inline-block;
+      width: 1em;
+      margin-left: -1em;
+      position: absolute;
+      left: -5px;
+      top: 1px;
+    }
+
+    .image-container {
+      margin-top: 10px;
+      flex-grow: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    
+    .image-container img {
+      max-width: 100%;
+      max-height: 290px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      border: 1px solid #ddd;
+    }
+
+    .formula {
+      background-color: #e6fafa;
+      border: 1px solid #b3e0e0;
+      border-radius: 6px;
+      padding: 10px 15px;
+      margin-top: 5px;
+    }
+
+    .formula code {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 17px;
+      color: #005f5f;
+      font-weight: 600;
+    }
+
+    .criteria-list {
+      list-style: none;
+      padding-left: 5px;
+    }
+    .criteria-list li {
+      font-size: 16px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .criteria-list .check {
+      color: #28a745;
+    }
+    .criteria-list .cross {
+      color: #dc3545;
+    }
+    .criteria-list .symbol {
+      margin-right: 8px;
+      font-size: 20px;
+    }
+    
+    .ri-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+    }
+
+    .ri-item {
+        background-color: #f0f8ff;
+        padding: 6px;
+        text-align: center;
+        border-radius: 4px;
+        font-size: 15px;
+    }
+    
+    .example-text {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .example-text .highlight {
+        color: #008B8B;
+        font-weight: 600;
+    }
+    .example-text .check-symbol {
+        color: #28a745;
+        font-weight: bold;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="header">
+      <h1>Cálculo de Pesos e Verificação de Consistência</h1>
+    </header>
+    <main class="content">
+      <div class="column">
+        <div class="card">
+          <h2>Método do Autovetor Principal</h2>
+          <ul>
+            <li><strong>Normalização por colunas:</strong> Dividir cada elemento pela soma de sua respectiva coluna.</li>
+            <li><strong>Média das linhas:</strong> Calcular a média aritmética de cada linha da matriz normalizada.</li>
+            <li><strong>Vetor de prioridades:</strong> O vetor resultante contém os pesos (prioridades) locais de cada critério.</li>
+          </ul>
+        </div>
+        <div class="image-container">
+          <img src="images/ahp_pairwise_comparison_matrix_normalization_example.jpg" alt="Exemplo de Matriz de Comparação e Normalização">
+        </div>
+      </div>
+      <div class="column">
+        <div class="card">
+            <h2>Fórmulas de Consistência</h2>
+            <p style="font-size:15px; margin: 0 0 5px 0;"><strong>Índice de Consistência (CI):</strong></p>
+            <div class="formula">
+              <code>CI = (λmax - n) / (n - 1)</code>
+            </div>
+            <p style="font-size:15px; margin: 10px 0 5px 0;"><strong>Razão de Consistência (CR):</strong></p>
+            <div class="formula">
+              <code>CR = CI / RI</code>
+            </div>
+        </div>
+        <div class="card">
+            <h2>Critérios de Aceitação</h2>
+            <ul class="criteria-list">
+              <li class="check"><span class="symbol">✓</span> CR ≤ 0,10: Consistência aceitável.</li>
+              <li class="cross"><span class="symbol">✗</span> CR > 0,10: Revisar julgamentos.</li>
+            </ul>
+        </div>
+        <div class="card" style="flex-shrink: 0;">
+            <h2>Índice Randômico (RI)</h2>
+            <div class="ri-grid">
+                <div class="ri-item">n=3: <strong>0,58</strong></div>
+                <div class="ri-item">n=4: <strong>0,90</strong></div>
+                <div class="ri-item">n=5: <strong>1,12</strong></div>
+                <div class="ri-item">n=6: <strong>1,24</strong></div>
+                <div class="ri-item">n=7: <strong>1,32</strong></div>
+                <div class="ri-item">n=8: <strong>1,41</strong></div>
+            </div>
+        </div>
+        <div class="card" style="flex-grow: 1;">
+            <h2>Exemplo Prático</h2>
+            <p class="example-text">
+                Para matriz 3x3 com λmax = 3,05:<br>
+                CI = (3,05 - 3) / (3 - 1) = <span class="highlight">0,025</span><br>
+                CR = 0,025 / 0,58 = <span class="highlight">0,043</span><br>
+                <span class="highlight">CR = 0,043 < 0,10</span> <span class="check-symbol">✓</span> (Consistente)
+            </p>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

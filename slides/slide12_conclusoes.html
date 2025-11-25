@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conclusões e Recomendações</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Poppins:wght@600;700&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0c0a09;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      background-color: #000;
+      color: #fff;
+    }
+    
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('images/future_land_use_spatial_planning_map_gis_suitability_analysis.jpg');
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+      opacity: 0.3;
+    }
+
+    .slide::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(120deg, rgba(30, 58, 138, 0.85), rgba(22, 163, 74, 0.85));
+      z-index: 2;
+    }
+
+    .content-wrapper {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 35px 50px;
+        box-sizing: border-box;
+    }
+
+    h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 44px;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      margin: 0 0 20px 0;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+    }
+    
+    .grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
+      flex-grow: 1;
+      padding: 0 10px;
+    }
+    
+    .card {
+      background-color: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 18px 25px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .card h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: #f59e0b;
+      margin: 0 0 15px 0;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+      padding-bottom: 8px;
+    }
+    
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #e5e7eb;
+      margin: 5px 0 8px 0;
+    }
+    
+    .card ul, .card ol {
+      padding-left: 0;
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #d1d5db;
+      flex-grow: 1;
+    }
+
+    .card ul li {
+      list-style-type: none;
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    
+    .card ul li::before {
+      content: '•';
+      color: #f59e0b;
+      font-weight: bold;
+      position: absolute;
+      left: 5px;
+      top: 0px;
+    }
+    
+    .card ol {
+      list-style-type: none;
+      counter-reset: item;
+    }
+    
+    .card ol li {
+      counter-increment: item;
+      padding-left: 28px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    
+    .card ol li::before {
+      content: counter(item);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 18px;
+      height: 18px;
+      background-color: #1e3a8a;
+      color: #fff;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 18px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .footer-banner {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background-color: rgba(245, 158, 11, 0.2);
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .footer-banner p {
+      margin: 0;
+      font-size: 15px;
+      font-style: italic;
+      color: #fde68a;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="content-wrapper">
+      <h1>Conclusões e Recomendações</h1>
+      
+      <div class="grid-container">
+        <div class="card">
+          <h2>🎯 PRINCIPAIS ACHADOS</h2>
+          <h3>Sobre o Método AHP:</h3>
+          <ul>
+            <li>Método consolidado e matematicamente robusto</li>
+            <li>Adequado para problemas de decisão complexos</li>
+            <li>Estruturação hierárquica facilita compreensão</li>
+            <li>Verificação de consistência garante qualidade</li>
+          </ul>
+          <h3>Sobre Integração com QGIS:</h3>
+          <ul>
+            <li>Múltiplas opções de implementação disponíveis</li>
+            <li>Plugins especializados facilitam uso</li>
+            <li>Workflows nativos oferecem flexibilidade</li>
+            <li>Casos reais demonstram eficácia prática</li>
+          </ul>
+        </div>
+        
+        <div class="card">
+          <h2>📝 RECOMENDAÇÕES PRÁTICAS</h2>
+          <h3>Para Iniciantes:</h3>
+          <ol>
+            <li>Comece com Easy AHP Plugin</li>
+            <li>Use problemas simples (3-5 critérios)</li>
+            <li>Valide com especialistas da área</li>
+            <li>Documente todo o processo</li>
+          </ol>
+          <h3>Para Avançados:</h3>
+          <ol>
+            <li>Combine múltiplos métodos MCDA</li>
+            <li>Implemente análise de sensibilidade</li>
+            <li>Desenvolva workflows automatizados</li>
+            <li>Integre com banco de dados espaciais</li>
+          </ol>
+        </div>
+        
+        <div class="card">
+          <h2>🌱 PERSPECTIVAS FUTURAS</h2>
+          <ul>
+            <li>Integração com inteligência artificial</li>
+            <li>Desenvolvimento de interfaces mais intuitivas</li>
+            <li>Ampliação para análises temporais</li>
+            <li>Colaboração em nuvem e Big Data</li>
+          </ul>
+        </div>
+        
+        <div class="card">
+          <h2>📚 RECURSOS PARA APROFUNDAMENTO</h2>
+          <ul>
+            <li>Documentação oficial dos plugins QGIS</li>
+            <li>Trabalhos de Thomas L. Saaty</li>
+            <li>Tutoriais específicos na comunidade QGIS</li>
+            <li>Artigos científicos recentes</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-banner">
+        <p>✨ O AHP no QGIS representa uma poderosa combinação de rigor metodológico e capacidade tecnológica, oferecendo aos profissionais uma ferramenta versátil e acessível para tomada de decisões espaciais complexas.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

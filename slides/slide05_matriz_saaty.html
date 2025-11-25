@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matriz de Comparação Pareada e Escala de Saaty</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 1280px;
+      height: 720px;
+      background-color: #191970;
+      font-family: 'Poppins', sans-serif;
+      color: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      box-sizing: border-box;
+      padding: 40px 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .main-title {
+      font-size: 44px;
+      font-weight: 700;
+      color: #DAA520;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .content-container {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 40px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .column {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 25px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .column-title {
+      font-size: 26px;
+      font-weight: 600;
+      color: #DAA520;
+      border-bottom: 2px solid #DAA520;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* Left Column: Saaty Scale Table */
+    .saaty-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
+    .saaty-table th, .saaty-table td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .saaty-table thead th {
+      background-color: #8B0000;
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 17px;
+    }
+    
+    .saaty-table thead th:first-child { border-top-left-radius: 8px; }
+    .saaty-table thead th:last-child { border-top-right-radius: 8px; }
+
+    .saaty-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .saaty-table td:first-child {
+      font-weight: 700;
+      color: #DAA520;
+      text-align: center;
+    }
+
+    /* Right Column */
+    .properties-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px 0;
+    }
+
+    .properties-list li {
+      background-color: rgba(0, 0, 0, 0.1);
+      margin-bottom: 12px;
+      padding: 12px 15px;
+      border-radius: 6px;
+      border-left: 5px solid #DAA520;
+      font-size: 18px;
+    }
+
+    .properties-list li strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .example-matrix-container {
+      margin-top: auto; /* Pushes this to the bottom of the flex column */
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      overflow: hidden; /* Ensures border-radius is respected by children */
+    }
+
+    .matrix-table caption {
+      font-size: 18px;
+      font-weight: 600;
+      padding: 10px;
+      background-color: rgba(0,0,0,0.2);
+      color: #DAA520;
+    }
+    
+    .matrix-table th, .matrix-table td {
+      padding: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .matrix-table th {
+      background-color: rgba(0, 0, 0, 0.3);
+      font-weight: 600;
+      font-size: 11px;
+    }
+    
+    .matrix-table .row-header {
+      font-weight: 600;
+      background-color: rgba(0, 0, 0, 0.3);
+      text-align: left;
+      padding-left: 8px;
+      font-size: 11px;
+    }
+    
+    .matrix-table .diagonal {
+      background-color: #DAA520;
+      color: #191970;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <h1 class="main-title">Matriz de Comparação Pareada e Escala de Saaty</h1>
+    <div class="content-container">
+      <div class="column">
+        <h2 class="column-title">Escala Fundamental de Saaty</h2>
+        <table class="saaty-table">
+          <thead>
+            <tr>
+              <th>Valor</th>
+              <th>Definição</th>
+              <th>Explicação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Igual importância</td>
+              <td>Ambos critérios contribuem igualmente</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Importância fraca</td>
+              <td>Experiência favorece ligeiramente um critério</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Importância moderada</td>
+              <td>Experiência favorece fortemente um critério</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Importância forte</td>
+              <td>Um critério é muito fortemente favorecido</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>Importância extrema</td>
+              <td>Máxima evidência favorecendo um critério</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="column">
+        <h2 class="column-title">Propriedades da Matriz</h2>
+        <ul class="properties-list">
+          <li><strong>Diagonal principal:</strong> aᵢᵢ = 1</li>
+          <li><strong>Reciprocidade:</strong> aⱼᵢ = 1/aᵢⱼ</li>
+          <li><strong>Matriz quadrada:</strong> n×n</li>
+        </ul>
+        <div class="example-matrix-container">
+          <table class="matrix-table">
+            <caption>Exemplo: Return on Investment</caption>
+            <thead>
+              <tr>
+                <th></th>
+                <th>New Office</th>
+                <th>ERP Implem.</th>
+                <th>Chinese Office</th>
+                <th>Intern. Product</th>
+                <th>IT Outsourc.</th>
+                <th>Local Campaign</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-header">New Office</td>
+                <td class="diagonal">1</td>
+                <td>1/3</td>
+                <td>1/7</td>
+                <td>1/9</td>
+                <td>1/3</td>
+                <td>1/3</td>
+              </tr>
+              <tr>
+                <td class="row-header">ERP Implem.</td>
+                <td>3</td>
+                <td class="diagonal">1</td>
+                <td>1/9</td>
+                <td>1/9</td>
+                <td>1/3</td>
+                <td>1/3</td>
+              </tr>
+              <tr>
+                <td class="row-header">Chinese Office</td>
+                <td>7</td>
+                <td>9</td>
+                <td class="diagonal">1</td>
+                <td>1/3</td>
+                <td>3</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <td class="row-header">Intern. Product</td>
+                <td>9</td>
+                <td>9</td>
+                <td>3</td>
+                <td class="diagonal">1</td>
+                <td>5</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td class="row-header">IT Outsourc.</td>
+                <td>3</td>
+                <td>3</td>
+                <td>1/3</td>
+                <td>1/5</td>
+                <td class="diagonal">1</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td class="row-header">Local Campaign</td>
+                <td>3</td>
+                <td>3</td>
+                <td>1/3</td>
+                <td>1/5</td>
+                <td>1</td>
+                <td class="diagonal">1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
